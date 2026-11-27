@@ -1,0 +1,39 @@
+@media (max-width: 480px) {
+    .main {
+        padding: 36px 16px;
+    }
+    .hero-verse {
+        padding: 8px 16px;
+        gap: 10px;
+    }
+    .hero-verse::before,
+    .hero-verse::after {
+        width: 22px;
+    }
+    .menu {
+        gap: 14px;
+    }
+    .card {
+        min-height: 130px;
+        padding: 48px 6px 16px;
+        font-size: 1rem;
+        outline-offset: -7px;
+    }
+    .card::after {
+        top: 18px;
+        font-size: 0.9rem;
+    }
+    .brand-name {
+        font-size: 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Way Of Islam - القرآن الكريم، التفسير، الحديث، العبادات، رمضان والأذكار" />
+        <meta name="theme-color" content="#0f1b3d" />
+        <title>Way Of Islam</title>
+
+        <!-- Css Style Filse: -->
+        <link rel="stylesheet" href="/src/css/index.css" />
+        <link rel="stylesheet" href="/src/css/fonts.css" />
+        <link rel="stylesheet" href="/src/css/index_responsive.css" />
+
+        <!-- link in new tabe: -->
+        <base target="_blank" />
+    </head>
+    <body>
+        <div class="page">
+            <header class="header">
+                <nav class="nav" aria-label="القائمة الرئيسية">
+                    <!-- Logo And Brand Name: -->
+                    <a href="index.html" class="brand">
+                        <img
+                            src="/assests/icons/logo.png"
+                            alt="log Way Of Islam"
+                            class="brand-logo"
+                            width="24px"
+                            height="24px"
+                        />
+                        <span class="brand-text">
+                            <span class="brand-name">Way Of Islam</span>
+                            <span class="brand-sub">طريق الإسلام</span>
+                        </span>
+                    </a>
+
+                    <div class="nav-actions">
+                        <button
+                            type="button"
+                            class="icon-btn"
+                            id="theme-toggle"
+                            aria-label="تبديل الوضع الليلي"
+                            aria-pressed="false"
+                            title="Dark Mode"
+                        >
+                            <img src="/assests/icons/dark_mode.png" alt="Dark Mode" srcset="" />
+                        </button>
+                        <button type="button" class="icon-btn" id="settings" aria-label="الإعدادات" title="settings">
+                            <img src="/assests/icons/settings.png" alt="Settings" width="24px" height="24px" />
+                        </button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- Content: -->
+            <main class="main">
+                <section class="hero">
+                    <p class="hero-verse">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</p>
+                    <h1 class="hero-title">مرحباً بك في طريق الإسلام</h1>
+                    <p class="hero-text">اختر القسم الذي تريد البدء به</p>
+                </section>
+
+                <!-- Button: -->
+                <section class="menu" aria-label="الأقسام">
+                    <button type="button" class="card" id="quran"><span class="line"></span>القرآن الكريم</button>
+                    <button type="button" class="card" id="tafsir"><span class="line"></span>التفسير</button>
+                    <button type="button" class="card" id="hadith"><span class="line"></span>الحديث الشريف</button>
+                    <button type="button" class="card" id="worship"><span class="line"></span>العبادات</button>
+                    <button type="button" class="card" id="ramadan"><span class="line"></span>رمضان</button>
+                    <button type="button" class="card" id="adhkar"><span class="line"></span>الأذكار</button>
+                </section>
+            </main>
+            <!-- Footer: -->
+            <footer class="footer">
+                <div class="divider" aria-hidden="true"><span>۞</span></div>
+                <p class="description">
+                    منصة إسلامية تجمع لك القرآن والتفسير والحديث والعبادات في مكان واحد، بتصميم يليق بالمحتوى.
+                </p>
+                <ul class="social">
+                    <li>
+                        <a href="#" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <img src="/assests/icons/instagram.png" alt="instagram" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                            <img src="/assests/icons/twitter.png" alt="twitter" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <img src="/assests/icons/linkedin.png" alt="linkedin" />
+                        </a>
+                    </li>
+                </ul>
+                <p class="copyright">© <span id="year">2026</span> Way Of Islam</p>
+            </footer>
+        </div>
+
+        <script src="/src/js/index.js"></script>
+    </body>
+</html>
