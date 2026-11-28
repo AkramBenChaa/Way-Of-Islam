@@ -1,0 +1,91 @@
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+        filter: blur(6px);
+    }
+    60% {
+        filter: blur(0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+@keyframes spin-pop {
+    0% {
+        transform: rotate(0) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(0.75);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+/* توهج ذهبي نابض للآية */
+@keyframes verse-glow {
+    0%,
+    100% {
+        text-shadow: 0 0 16px var(--glow-gold);
+    }
+    50% {
+        text-shadow: 0 0 32px var(--glow-gold);
+    }
+}
+/* لمعان ذهبي يعبر العنوان */
+@keyframes title-shimmer {
+    0% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+/* دوران بطيء جدا للنجمة الكبيرة */
+@keyframes slow-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+/* ظهور النجمة الكبيرة */
+@keyframes star-in {
+    from {
+        opacity: 0;
+        scale: 0.8;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+/* رسم الخط الذهبي في الفاصل */
+@keyframes line-grow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
