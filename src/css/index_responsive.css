@@ -97,9 +97,14 @@
     .card:hover .line {
         transform: translateX(-50%) scaleX(1);
     }
-    /* تخفيف باقي البطاقات قليلا لإبراز البطاقة النشطة */
+    /* البطاقة النشطة تضيء فورا بدون تأخير */
+    .menu .card:hover {
+        transition-delay: 0s;
+    }
+
+    /* تخفيف باقي البطاقات بدون تأخير */
     .menu:has(.card:hover) .card:not(:hover) {
         opacity: 0.78;
-        transform: scale(0.985);
+        transition-delay: 0s;
     }
 }

@@ -306,7 +306,7 @@ button {
     font-family: var(--font-title);
     font-size: clamp(1.35rem, 3.2vw, 1.8rem);
     color: var(--gold);
-    margin-bottom: 14px;
+    margin-bottom: 20px;
     padding: 10px 26px;
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -334,7 +334,7 @@ button {
     font-family: var(--font-title);
     font-size: clamp(2.1rem, 5.5vw, 3.1rem);
     line-height: 1.4;
-    background-color: white;
+    background-color: var(--text);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -491,7 +491,7 @@ button {
     align-items: center;
     gap: 16px;
     max-width: 600px;
-    margin: 0 auto 20px;
+    margin: 20px auto 20px;
     color: var(--gold);
     font-size: 1.4rem;
 }
@@ -504,7 +504,7 @@ button {
 }
 .description {
     max-width: 600px;
-    margin: 0 auto 20px;
+    margin: 20px auto 20px;
     color: var(--muted);
 }
 .social {
