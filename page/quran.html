@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Way Of Islam</title>
+    </head>
+    <body>
+        <header class="site_header">
+            <!-- الشعار واسم الموقع -->
+            <div class="brand">
+                <img class="header_icons" id="logo" src="/assests/icons/logo.png" alt="شعار طريق الإسلام" />
+                <div class="brand_name">
+                    <h1 lang="en">Way Of Islam</h1>
+                    <p>طريق الإسلام</p>
+                </div>
+            </div>
+
+            <!-- تذكير الصلاة القادمة: فارغ، يتعبّى بالجافاسكريبت من بعد -->
+            <div class="next_prayer">
+                <span class="prayer" id="next_prayer_name">المغرب </span>
+                <span class="prayer" id="next_prayer_time">00:00:00</span>
+            </div>
+
+            <!-- القائمة الرئيسية -->
+            <nav class="main_nav" aria-label="القائمة الرئيسية">
+                <ul class="nav_list">
+                    <li class="home">
+                        <a class="header_icons" id="home_page" href="/index.html">
+                            <img src="/assests/icons/home.png" alt="الصفحة الرئيسية" />
+                        </a>
+                    </li>
+                    <!-- زيد هنا روابط الأقسام (القرآن، الحديث، التفسير...) كل رابط في li -->
+                </ul>
+            </nav>
+
+            <!-- البحث -->
+            <form class="search_form" action="" role="search">
+                <label for="site_search">
+                    <img src="/assests/icons/search.png" alt="" />
+                </label>
+                <input
+                    class="search"
+                    id="site_search"
+                    type="search"
+                    name="q"
+                    placeholder="ابحث عن آية، حديث..."
+                    autocomplete="off"
+                />
+            </form>
+
+            <!-- أزرار التحكم -->
+            <div class="header_actions">
+                <button class="dark_mode" type="button" aria-label="الوضع الليلي" aria-pressed="false">
+                    <img class="header_icons" src="/assests/icons/dark_mode.png" />
+                </button>
+                <button class="settings" type="button" aria-label="الإعدادات">
+                    <img class="header_icons" src="/assests/icons/settings.png" />
+                </button>
+            </div>
+        </header>
+        <section></section>
+        <footer></footer>
+    </body>
+</html>
