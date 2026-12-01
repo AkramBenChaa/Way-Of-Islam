@@ -1,0 +1,36 @@
+@media (max-width: 900px) {
+    .brand_name p {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .site_header {
+        grid-template-columns: auto auto 1fr auto;
+        grid-template-areas:
+            "brand  home   prayer actions"
+            "search search search search";
+        gap: 10px;
+    }
+
+    .brand_name {
+        display: none;
+    }
+
+    .next_prayer {
+        justify-self: end;
+        padding-inline: 10px;
+        font-size: 0.85rem;
+    }
+
+    .search_form {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site_header,
+    .site_header * {
+        transition: none !important;
+    }
+}

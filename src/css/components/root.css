@@ -7,7 +7,7 @@
     --gold: #b8921f;
     --gold-2: #d4af37;
     --border: rgba(184, 146, 31, 0.32);
-    --icon-bg: rgba(255, 255, 255, 0.9); /*I want to change color*/
+    --icon-bg: rgba(255, 255, 255, 0.9);
     --header-bg: rgba(245, 239, 225, 0.72);
     --glow-gold: rgba(184, 146, 31, 0.18);
     --glow-navy: rgba(15, 27, 61, 0.06);
@@ -22,21 +22,57 @@
     --font-title: "Amiri", serif;
     --font-body: "Tajawal", system-ui, sans-serif;
 
-    /* منحنيات حركة: ناعم جدا + ارتداد خفيف + دخول/خروج */
+    /* منحنيات الحركة */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
     --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
     --dur: 0.6s;
 
-    /* نقش إسلامي: نجمة ثمانية (خاتم سليمان) متشابكة مع خطوط قطرية */
+    /* النقش الإسلامي */
     --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Crect x='28' y='28' width='24' height='24'/%3E%3Crect x='28' y='28' width='24' height='24' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Crect x='-12' y='-12' width='24' height='24' transform='rotate(45 0 0)'/%3E%3Crect x='-12' y='-12' width='24' height='24'/%3E%3Crect x='68' y='-12' width='24' height='24'/%3E%3Crect x='68' y='-12' width='24' height='24' transform='rotate(45 80 0)'/%3E%3Crect x='-12' y='68' width='24' height='24'/%3E%3Crect x='-12' y='68' width='24' height='24' transform='rotate(45 0 80)'/%3E%3Crect x='68' y='68' width='24' height='24'/%3E%3Crect x='68' y='68' width='24' height='24' transform='rotate(45 80 80)'/%3E%3Cpath d='M12 12L28 28M68 12L52 28M12 68L28 52M68 68L52 52'/%3E%3C/g%3E%3C/svg%3E");
 
     /* نجمة ثمانية ممتلئة */
     --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E");
 
-    /* نجمة ثمانية مفرغة (للزخرفة الكبيرة خلف العنوان) */
+    /* نجمة ثمانية مفرغة */
     --star-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='black' stroke-width='0.6'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3Crect x='30' y='30' width='40' height='40'/%3E%3Crect x='30' y='30' width='40' height='40' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Header design tokens */
+    --h-bg: rgba(255, 255, 255, 0.88);
+    --h-text: #1f2933;
+    --h-muted: #6b7280;
+    --h-border: #e6e8eb;
+    --h-field: #f4f5f7;
+    --h-hover: #eef1f3;
+    --h-active: #e3e7ea;
+
+    /* Header accent */
+    --h-accent: #0f766e;
+    --h-accent-soft: rgba(15, 118, 110, 0.1);
+
+    /* Tooltip */
+    --h-tooltip-bg: #111827;
+    --h-tooltip-text: #ffffff;
+
+    /* PNG icons filter */
+    --h-icon-filter: none;
+
+    /* Header sizing */
+    --h-height: 68px;
+    --h-height-compact: 58px;
+    --h-pad-x: clamp(16px, 3vw, 40px);
+    --h-btn: 40px;
+    --h-icon: 20px;
+    --h-radius: 10px;
+
+    /* Header shadows */
+    --h-shadow: 0 1px 0 var(--h-border);
+    --h-shadow-scrolled: 0 1px 0 var(--h-border), 0 6px 20px rgba(17, 24, 39, 0.06);
+
+    /* Header motion */
+    --h-dur-fast: 0.18s;
+    --h-dur: 0.3s;
 }
 
 :root[data-theme="dark"] {
@@ -59,4 +95,24 @@
     --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
     --shadow-lg: 0 28px 48px -22px rgba(0, 0, 0, 0.75);
+
+    /* Header design tokens */
+    --h-bg: rgba(17, 24, 39, 0.88);
+    --h-text: #f3f4f6;
+    --h-muted: #9ca3af;
+    --h-border: #253041;
+    --h-field: #1b2433;
+    --h-hover: #222c3c;
+    --h-active: #2a3548;
+
+    --h-accent: #2bb5a3;
+    --h-accent-soft: rgba(43, 181, 163, 0.14);
+
+    --h-tooltip-bg: #f3f4f6;
+    --h-tooltip-text: #111827;
+
+    --h-icon-filter: invert(1) brightness(0.92);
+
+    --h-shadow-scrolled: 0 1px 0 var(--h-border), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --h-shadow: 0 1px 0 var(--h-border), 0 4px 16px rgba(0, 0, 0, 0.3);
 }

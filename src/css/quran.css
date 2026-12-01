@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.site_header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: grid;
+    grid-template-columns: auto auto minmax(160px, 1fr) auto auto auto;
+    grid-template-areas: "brand home search prayer actions";
+    align-items: center;
+    gap: 16px;
+
+    min-height: var(--h-height);
+    padding: 10px var(--h-pad-x);
+
+    font-family: var(--font-body);
+    color: var(--h-text);
+    background: var(--h-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--h-shadow);
+
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+#logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.brand_name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand_name h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--h-text);
+}
+
+.brand_name p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--h-muted);
+    white-space: nowrap;
+}
+
+.nav_list a,
+.header_actions button {
+    display: grid;
+    place-items: center;
+    width: var(--h-btn);
+    height: var(--h-btn);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--h-radius);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav_list a img,
+.header_actions button img {
+    width: var(--h-icon);
+    height: var(--h-icon);
+    object-fit: contain;
+    filter: var(--h-icon-filter);
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.nav_list a:hover,
+.header_actions button:hover {
+    background: var(--h-hover);
+    border-color: var(--h-border);
+}
+
+.nav_list a:hover img,
+.header_actions button:hover img {
+    opacity: 1;
+}
+
+.nav_list a[aria-current="page"] {
+    background: var(--h-accent-soft);
+}
+
+.dark_mode[aria-pressed="true"] {
+    background: var(--h-accent-soft);
+}
+
+/* التركيز بالكيبورد */
+.nav_list a:focus-visible,
+.header_actions button:focus-visible {
+    outline: 2px solid var(--h-accent);
+    outline-offset: 2px;
+}
+
+.main_nav {
+    grid-area: home;
+}
+
+.nav_list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search_form {
+    grid-area: search;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 460px;
+    margin: 0;
+}
+
+.search_form label {
+    position: absolute;
+    inset-inline-start: 12px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.search_form label img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: var(--h-icon-filter);
+    opacity: 0.55;
+}
+
+.search {
+    width: 100%;
+    height: var(--h-btn);
+    padding-inline: 38px 14px;
+    border: 1px solid var(--h-border);
+    border-radius: var(--h-radius);
+    background: var(--h-field);
+    color: var(--h-text);
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.search::placeholder {
+    color: var(--h-muted);
+    opacity: 1;
+}
+
+.search:focus {
+    border-color: var(--h-accent);
+    background: transparent;
+    box-shadow: 0 0 0 3px var(--h-accent-soft);
+}
+
+.search_form:focus-within label img {
+    opacity: 0.9;
+}
+
+.search::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.next_prayer {
+    grid-area: prayer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--h-btn);
+    padding-inline: 12px;
+    border: 1px solid var(--h-border);
+    border-radius: var(--h-radius);
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.settings:hover,
+.dark_mode:hover,
+.next_prayer:hover {
+    border-color: var(--gold) !important;
+    background-color: var(--glow-gold) !important;
+    box-shadow: 0 6px 20px var(--glow-gold);
+    transform: translateY(-2px);
+}
+
+.next_prayer::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--h-accent);
+}
+
+#next_prayer_name {
+    font-weight: 600;
+    color: var(--h-text);
+}
+
+#next_prayer_time {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums; /* الأرقام ما يتحركوش */
+    font-weight: 600;
+    color: var(--h-accent);
+}
+
+.header_actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
