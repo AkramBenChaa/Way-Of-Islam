@@ -1,0 +1,133 @@
+/* ===== Footer — Way Of Islam ===== */
+
+.footer {
+    /* بدّل الألوان من هنا باش تتوافق مع هوية الموقع */
+    --footer-bg: #f5efe1;
+    --footer-text: #e6e0d2;
+    --footer-muted: #a39d8f;
+    --footer-accent: #c9a54c;
+    --footer-icon-bg: #f4efe3;
+    --footer-line: rgba(201, 165, 76, 0.25);
+
+    direction: rtl;
+    padding: 48px 16px 24px;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    border-top: 1px solid var(--footer-line);
+}
+
+/* الفاصل الزخرفي ۞ مع خطين على الجانبين */
+.footer .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    color: var(--footer-accent);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.footer .divider::before,
+.footer .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+}
+
+.footer .divider::before {
+    background: linear-gradient(to left, transparent, var(--footer-accent));
+}
+
+.footer .divider::after {
+    background: linear-gradient(to right, transparent, var(--footer-accent));
+}
+
+.footer .divider span {
+    text-shadow: 0 0 12px rgba(201, 165, 76, 0.45);
+}
+
+/* الوصف */
+.footer .description {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    color: var(--footer-muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* أيقونات التواصل */
+.footer .social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.footer .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: var(--footer-icon-bg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.footer .icon-btn:hover,
+.footer .icon-btn:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--footer-accent);
+    box-shadow: 0 6px 16px rgba(201, 165, 76, 0.35);
+}
+
+.footer .icon-btn:focus-visible {
+    outline: 2px solid var(--footer-accent);
+    outline-offset: 3px;
+}
+
+.footer .icon-btn img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* حقوق النشر — ltr باش ما يتلخبطش ترتيب © والسنة والاسم */
+.footer .copyright {
+    direction: ltr;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--footer-muted);
+    font-size: 14px;
+}
+
+/* الهاتف */
+@media (max-width: 480px) {
+    .footer {
+        padding: 36px 16px 20px;
+    }
+
+    .footer .description {
+        font-size: 15px;
+    }
+}
+
+/* احترام المستخدمين اللي ما يحبوش الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .footer .icon-btn {
+        transition: none;
+    }
+
+    .footer .icon-btn:hover,
+    .footer .icon-btn:focus-visible {
+        transform: none;
+    }
+}
