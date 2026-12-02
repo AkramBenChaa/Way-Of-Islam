@@ -34,3 +34,25 @@
         transition: none !important;
     }
 }
+
+/* الشاشات المتوسطة والصغيرة */
+@media (max-width: 1000px) {
+    .surah-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .surah-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .surah-card,
+    .surah-number::before {
+        transition: none;
+    }
+}

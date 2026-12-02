@@ -5,9 +5,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Way Of Islam</title>
 
-        <link rel="stylesheet" href="../src/css/quran.css" />
-        <link rel="stylesheet" href="../src/css//mobile/quran_responsive.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;700&display=swap"
+        />
         <link rel="stylesheet" href="../src/css/components/root.css" />
+        <link rel="stylesheet" href="../src/css/quran/header_quran.css" />
+        <link rel="stylesheet" href="../src/css/quran/surah_button.css" />
+        <link rel="stylesheet" href="../src/css/mobile/quran_responsive.css" />
     </head>
     <body>
         <header class="site_header">
@@ -63,17 +68,11 @@
                 </button>
             </div>
         </header>
-        <!-- <section>
-            <button class="main">
-                <div class="number">
-                    <span>1</span>
-                </div>
-                <div class="name">
-                    <span class="Surah_name">الفاتحة</span>
-                    <span class="Surah_veres"> 7 ايات</span>
-                </div>
-            </button>
-        </section> -->
+        <section>
+            <!-- الأزرار تُنشأ هنا بالجافاسكريبت -->
+            <div class="surah-grid"></div>
+        </section>
         <script src="../src/js/components/footer.js"></script>
+        <script type="module" src="../src/js/quran.js"></script>
     </body>
 </html>

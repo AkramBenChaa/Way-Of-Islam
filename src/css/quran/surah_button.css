@@ -1,0 +1,142 @@
+/* يعتمد على ملف root ولا يغيّر أي لون فيه */
+
+/* الشبكة والخلفية */
+.surah-grid {
+    --page-bg: #f2f6f5;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+    gap: 22px;
+    direction: rtl;
+    box-sizing: border-box;
+    min-height: 100vh;
+    /* مسافة من الحواف، وأقصى عرض للأزرار 1100px */
+    padding: 48px max(32px, calc((100% - 1100px) / 2));
+    background: var(--page-bg);
+}
+
+/* نقش إسلامي خفيف في الخلفية */
+.surah-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--h-accent);
+    opacity: 0.07;
+    -webkit-mask: var(--pattern) top center / 90px;
+    mask: var(--pattern) top center / 90px;
+}
+
+/* الزر */
+.surah-card {
+    --card-bg: #ffffff;
+    --card-edge: #d3e2df;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-edge);
+    border-radius: 14px;
+    /* عمق 3D خفيف */
+    box-shadow: 0 3px 0 var(--card-edge), var(--shadow-sm);
+    color: var(--h-text);
+    font-family: var(--font-body);
+    text-align: start;
+    cursor: pointer;
+    transition: transform var(--h-dur-fast) ease, box-shadow var(--h-dur-fast) ease, border-color var(--h-dur-fast) ease;
+}
+
+/* الوضع الداكن */
+:root[data-theme="dark"] .surah-grid {
+    --page-bg: #0e1523;
+}
+
+:root[data-theme="dark"] .surah-card {
+    --card-bg: #172132;
+    --card-edge: #29374e;
+}
+
+/* يجعل الرقم والاسم عناصر مباشرة في شبكة الزر */
+.surah-head {
+    display: contents;
+}
+
+/* الرقم داخل نجمة ثمانية */
+.surah-number {
+    position: relative;
+    isolation: isolate;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    color: var(--h-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.surah-number::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--h-accent-soft);
+    -webkit-mask: var(--star) center / contain no-repeat;
+    mask: var(--star) center / contain no-repeat;
+    transition: background var(--h-dur) ease, transform var(--h-dur) ease;
+}
+
+/* اسم السورة */
+.surah-name {
+    grid-column: 2;
+    font-family: "Amiri Quran", var(--font-title);
+    font-size: 1.25rem;
+    line-height: 1.9;
+    white-space: nowrap;
+}
+
+/* عدد الآيات تحت الاسم */
+.surah-verses {
+    grid-column: 2;
+    color: var(--h-muted);
+    font-size: 0.8rem;
+}
+
+.surah-verses svg {
+    display: none;
+}
+
+/* المرور بالفأرة ولوحة المفاتيح */
+.surah-card:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    border-color: var(--h-accent);
+    box-shadow: 0 5px 0 var(--card-edge), var(--shadow-md);
+}
+
+.surah-card:is(:hover, :focus-visible) .surah-number {
+    color: var(--card-bg);
+}
+
+.surah-card:is(:hover, :focus-visible) .surah-number::before {
+    background: var(--h-accent);
+    transform: rotate(45deg);
+}
+
+.surah-card:focus-visible {
+    outline: 2px solid var(--h-accent);
+    outline-offset: 5px;
+}
+
+/* الضغط */
+.surah-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--card-edge);
+}
