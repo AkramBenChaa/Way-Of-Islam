@@ -1,2 +1,0 @@
-اجعل footer يتغير لونه بdark mode
-اصلح header موقع لجوالات 
