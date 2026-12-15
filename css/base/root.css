@@ -1,0 +1,56 @@
+/* Way Of Islam | طريق الإسلام — Color tokens */
+
+:root {
+    /* Surfaces */
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --surface-2: #f1eee6;
+    --border: #e3ded2;
+
+    /* Text */
+    --text: #17222a;
+    --text-secondary: #55646c;
+
+    /* Primary */
+    --primary: #0f5b63;
+    --on-primary: #ffffff;
+    --primary-subtle: #e2f0f0;
+
+    /* Accent */
+    --accent: #d9a441;
+    --on-accent: #17222a;
+    --accent-soft: #fbf1dc;
+    --accent-text: #8a5a0b;
+
+    /* Status */
+    --ok: #1f7a4d;
+    --ok-soft: #e3f3ea;
+    --bad: #b3261e;
+    --bad-soft: #fbe7e5;
+}
+
+/* Dark mode: add data-theme="dark" on <html> or <body> */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+    --bg: #0e1518;
+    --surface: #151f23;
+    --surface-2: #1c282d;
+    --border: #2b3a40;
+
+    --text: #e9eff0;
+    --muted: #9db0b5;
+
+    --primary: #67c3c8;
+    --on-primary: #06242a;
+    --primary-soft: #12383d;
+
+    --accent: #e0b25a;
+    --on-accent: #1b1405;
+    --accent-soft: #2b2414;
+    --accent-text: #e8c27a;
+
+    --ok: #5cc48c;
+    --ok-soft: #14301f;
+    --bad: #f08a83;
+    --bad-soft: #351a19;
+}

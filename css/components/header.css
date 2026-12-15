@@ -1,0 +1,309 @@
+/* Header bar: س*/
+header {
+    /* Local variables:  */
+    --header-height: 72px;
+    --header-max-width: 1200px;
+    --header-gutter: 32px;
+    --icon-filter: none; /* Overridden in dark mode, see section 6. */
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    min-height: var(--header-height);
+
+    padding-block: 0;
+    padding-inline: max(var(--header-gutter), calc((100% - var(--header-max-width)) / 2));
+
+    background: var(--bg);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+header *,
+header *::before,
+header *::after {
+    box-sizing: border-box;
+}
+
+/* 2. Brand (logo + name): */
+#brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+}
+
+#logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+#logo-icon {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+#brand-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#brand-name h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--text);
+}
+
+#brand-name span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    unicode-bidi: isolate; /* Keeps the Latin text from reordering in RTL. */
+}
+
+/* 3. Main navigation:  */
+nav[aria-label] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: 16px; /* Space after the brand (logical = RTL safe). */
+}
+
+.nav-link {
+    position: relative; /* Anchor for the hover underline (::after). */
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 14px;
+
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: width 0.1s ease-in;
+}
+
+/* Hover Only In PC: */
+@media (hover: hover) {
+    .nav-link:hover {
+        background: color-mix(in srgb, var(--primary) 8%, transparent);
+        color: rgb(16, 72, 52);
+    }
+
+    .nav-link:hover::after {
+        width: 16px;
+    }
+}
+
+.nav-link:active {
+    transform: scale(0.97);
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    background: var(--primary-subtle);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* The current page already has a strong state: no hover underline on it. */
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
+    display: none;
+}
+
+/* Settings buttons: */
+#settings {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto; /* Pushes the buttons to the far (left) edge. */
+}
+
+#theme-toggle,
+#settings-button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+
+    transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+#theme-toggle img,
+#settings-button img {
+    transition: transform 1.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+}
+
+@media (hover: hover) {
+    #theme-toggle:hover,
+    #settings-button:hover {
+        background-color: var(--surface-2);
+        transform: scale(1.06);
+    }
+
+    #settings-button:hover img {
+        transform: rotate(100deg);
+    }
+}
+
+#theme-toggle:active,
+#settings-button:active {
+    transform: scale(0.95);
+}
+#theme-toggle:active,
+#settings-button:active {
+    transform: translateY(1px);
+}
+
+#theme-toggle img,
+#settings-button img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    filter: var(--icon-filter);
+}
+
+/* Keyboard focus: */
+#brand:focus-visible,
+.nav-link:focus-visible,
+#theme-toggle:focus-visible,
+#settings-button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Dark mode: */
+[data-theme="dark"] header {
+    --icon-filter: invert(1);
+}
+
+/* Reduced motion: */
+@media (prefers-reduced-motion: reduce) {
+    /* .nav-link,
+    .nav-link::after,
+    #theme-toggle,
+    #settings-button {
+        transition: none;
+    } */
+}
+/* Prayer Time: */
+#prayer-time {
+    --pt-bg: var(--ok-soft);
+    --pt-border: var(--ok);
+    --pt-text: var(--ok);
+    --pt-dot: var(--ok);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+
+    min-height: 40px;
+    padding-block: 4px;
+    padding-inline: 14px;
+
+    background: var(--pt-bg);
+    color: var(--pt-text);
+    border: 1px solid var(--pt-border);
+    border-radius: 999px;
+
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Small solid dot at the start: a quiet "live" marker (static, no animation). */
+#prayer-time::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pt-dot);
+}
+
+/* Prayer name: */
+#next-prayer {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: inherit;
+}
+
+#time-left {
+    min-width: 8ch;
+    padding-inline-start: 10px;
+
+    border-inline-start: 1px solid color-mix(in srgb, var(--pt-text) 30%, transparent);
+
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
+    color: inherit;
+}
+
+header #prayer-time {
+    margin-inline-start: auto;
+}
+
+header:has(#prayer-time) #settings {
+    margin-inline-start: 0;
+}

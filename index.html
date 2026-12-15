@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="طريق الإسلام - منصة إسلامية للقرآن الكريم والحديث والأذكار والسيرة النبوية."
+        />
+        <!-- Linking CSS Files: -->
+        <link rel="stylesheet" href="css/base/root.css" />
+        <link rel="stylesheet" href="css/main.css" />
+        <link rel="stylesheet" href="css/components/header.css" />
+        <link rel="stylesheet" href="css/mobile/header_Responsive.css" />
+        <title>طريق الإسلام | Way Of Islam</title>
+    </head>
+
+    <body>
+        <header>// Note: This Header Generator By Js</header>
+
+        <main></main>
+    </body>
+    <!-- Linking js Files: -->
+    <script src="js/components/header.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module">
+        import {PrayerController} from "/js/Features/prayer-times/prayer-controller.js";
+
+        const prayerApp = new PrayerController({
+            method: 19,
+            school: 0,
+            audioSrc: "", // ضع رابط الصوت هنا لاحقًا
+        });
+
+        prayerApp.init();
+    </script>
+</html>
