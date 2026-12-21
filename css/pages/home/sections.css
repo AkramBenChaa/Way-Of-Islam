@@ -1,0 +1,217 @@
+/* --------------------------------------------------------------------------
+   Main Sections Area & CSS Grid
+   4 columns × 3 rows (12 cells):
+   - Quran card: 2×2 (4 cells)
+   - 4 standard cards: 1×1 each (4 cells)
+   - Articles card: 1×4 full bottom row (4 cells)
+   -------------------------------------------------------------------------- */
+.sections-area {
+    padding-block: 4.5rem 5.5rem;
+}
+
+.sections-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-bottom: 2.25rem;
+}
+
+.sections-title {
+    position: relative;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text);
+    padding-inline-start: 0.9rem;
+}
+
+.sections-title::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.35rem;
+    inset-block-end: 0.35rem;
+    width: 0.28rem;
+    border-radius: 999px;
+    background-color: var(--accent);
+}
+
+.sections-subtitle {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 0.76;
+    padding-inline-start: 0.9rem;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cards Base Styling
+   -------------------------------------------------------------------------- */
+.section-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    text-align: center;
+    border-radius: 1.15rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 10px -8px var(--border);
+    transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 24px -14px var(--border);
+}
+
+.section-card:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* أيقونة الأقسام: دائرة مزدوجة */
+.section-image {
+    --ring-gap: var(--surface);
+    width: 92px;
+    height: 92px;
+    padding: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--icon-ring);
+    background-color: var(--icon-bg);
+    box-shadow: inset 0 0 0 5px var(--ring-gap);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.section-card:hover .section-image {
+    transform: translateY(-3px);
+    box-shadow: inset 0 0 0 3px var(--ring-gap), 0 0 0 5px color-mix(in srgb, var(--icon-ring) 25%, transparent);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.card-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.78;
+}
+
+.card-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Featured Card: Quran (2×2)
+   -------------------------------------------------------------------------- */
+.card-quran {
+    grid-column: span 2;
+    grid-row: span 2;
+    padding: 2.35rem;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+    border-radius: 1.35rem;
+    justify-content: space-between;
+}
+
+.card-quran:hover {
+    border-color: var(--accent);
+    box-shadow: 0 16px 32px -16px var(--primary);
+}
+
+.card-quran .section-image {
+    --ring-gap: var(--primary);
+    border-color: var(--icon-ring-feature);
+    width: 132px;
+    height: 132px;
+    padding: 32px;
+}
+
+.card-quran .card-body {
+    position: relative;
+    z-index: 1;
+    gap: 0.85rem;
+    margin-block: 1.5rem;
+}
+
+.card-quran .card-title {
+    font-size: 2.15rem;
+    color: var(--on-primary);
+}
+
+.card-quran .card-description {
+    max-width: 28rem;
+    margin-inline: auto;
+    font-size: 1.06rem;
+    line-height: 1.85;
+    color: var(--on-primary);
+    opacity: 0.9;
+}
+
+.card-quran .card-footer {
+    position: relative;
+    z-index: 1;
+    color: var(--on-primary);
+    font-size: 1rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--on-primary);
+    opacity: 0.95;
+    width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   Standard Cards (1×1)
+   -------------------------------------------------------------------------- */
+.card-standard {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 13.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Articles Card (1×4 Full Row)
+   -------------------------------------------------------------------------- */
+.card-articles {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.85rem 2.25rem;
+    text-align: start;
+    background-color: var(--surface-2);
+}
+
+.card-articles .section-image {
+    --ring-gap: var(--surface-2);
+}

@@ -10,11 +10,13 @@
     /* Text */
     --text: #17222a;
     --text-secondary: #55646c;
+    --muted: #55646c;
 
     /* Primary */
     --primary: #0f5b63;
     --on-primary: #ffffff;
     --primary-subtle: #e2f0f0;
+    --primary-soft: #e2f0f0;
 
     /* Accent */
     --accent: #d9a441;
@@ -22,35 +24,71 @@
     --accent-soft: #fbf1dc;
     --accent-text: #8a5a0b;
 
+    /* Section icons */
+    --icon-bg: #fbf1dc;
+    --icon-ring: #d9a441;
+    --icon-ring-feature: #d9a441;
+
     /* Status */
     --ok: #1f7a4d;
     --ok-soft: #e3f3ea;
     --bad: #b3261e;
     --bad-soft: #fbe7e5;
+
+    /* Font */
+    --font-heading: "Amiri", serif;
 }
 
-/* Dark mode: add data-theme="dark" on <html> or <body> */
-:root[data-theme="dark"],
-[data-theme="dark"] {
-    --bg: #0e1518;
-    --surface: #151f23;
-    --surface-2: #1c282d;
-    --border: #2b3a40;
+/* Dark Mode — Navy & Teal */
 
-    --text: #e9eff0;
-    --muted: #9db0b5;
+:root[data-theme="dark"] {
+    color-scheme: dark;
 
-    --primary: #67c3c8;
-    --on-primary: #06242a;
-    --primary-soft: #12383d;
+    /* Surfaces */
+    --bg: #101827;
+    --surface: #1b293b;
+    --surface-2: #25364b;
+    --border: #34465b;
 
-    --accent: #e0b25a;
-    --on-accent: #1b1405;
-    --accent-soft: #2b2414;
-    --accent-text: #e8c27a;
+    /* Text */
+    --text: #edf3fa;
+    --text-secondary: #a9b8ca;
+    --muted: #a9b8ca;
 
-    --ok: #5cc48c;
-    --ok-soft: #14301f;
-    --bad: #f08a83;
-    --bad-soft: #351a19;
+    /* Primary */
+    --primary: #80b8d5;
+    --on-primary: #102333;
+    --primary-subtle: #1d3548;
+    --primary-soft: #1d3548;
+
+    /* Accent */
+    --accent: #d6b879;
+    --on-accent: #202019;
+    --accent-soft: #393222;
+    --accent-text: #e7cd96;
+
+    /* Section icons */
+    --icon-bg: #dcebf5;
+    --icon-ring: #80b8d5;
+    --icon-ring-feature: #102333;
+
+    /* Status */
+    --ok: #75c49b;
+    --ok-soft: #1c382d;
+    --bad: #ed8989;
+    --bad-soft: #3d252b;
+
+    --header-bg: #101827;
+    --header-border: #29384a;
+
+    --header-hover-bg: #1b293b;
+    --header-hover-text: #a9c9da;
+
+    --header-active-bg: #20364a;
+    --header-active-text: #8fc7de;
+
+    --header-button-bg: #1b293b;
+    --header-button-hover: #25364b;
+
+    --header-icon-filter: brightness(0) invert(1);
 }

@@ -8,30 +8,191 @@
             content="طريق الإسلام - منصة إسلامية للقرآن الكريم والحديث والأذكار والسيرة النبوية."
         />
         <!-- Linking CSS Files: -->
+        <!-- Base: -->
         <link rel="stylesheet" href="css/base/root.css" />
-        <link rel="stylesheet" href="css/main.css" />
+        <link rel="stylesheet" href="css/base/font.css" />
+        <link rel="stylesheet" href="css/base/reset.css" />
+        <!-- Page: -->
+        <link rel="stylesheet" href="css/pages/home/button.css" />
+        <link rel="stylesheet" href="css/pages/home/daily-reminder.css" />
+        <link rel="stylesheet" href="css/pages/home/hero.css" />
+        <link rel="stylesheet" href="css/pages/home/sections.css" />
+
+        <!-- Responsive: -->
+        <link rel="stylesheet" href="css/mobile/home/buttons_responsive.css" />
+        <link rel="stylesheet" href="css/mobile/home/daily-reminder_responsive.css" />
+        <link rel="stylesheet" href="css/mobile/home/hero_responsive.css" />
+        <link rel="stylesheet" href="css/mobile/home/reset_responsive.css" />
+        <link rel="stylesheet" href="css/mobile/home/sections_responsive.css" />
+
+        <!-- components: -->
+        <link rel="stylesheet" href="css/components/footer.css" />
         <link rel="stylesheet" href="css/components/header.css" />
-        <link rel="stylesheet" href="css/mobile/header_Responsive.css" />
+
+        <!-- components Responsive: -->
+        <link rel="stylesheet" href="css/mobile/components/footer.responsice.css" />
+        <link rel="stylesheet" href="css/mobile/components/header_Responsive.css" />
+
+        <!-- Title: -->
         <title>طريق الإسلام | Way Of Islam</title>
     </head>
 
     <body>
         <header>// Note: This Header Generator By Js</header>
 
-        <main></main>
+        <main class="page-main">
+            <!-- Hero Section -->
+            <section class="hero" id="hero" aria-labelledby="hero-title">
+                <img src="/assets/images/hero-pattern.webp" alt="" class="hero-pattern" aria-hidden="true" />
+                <div class="container hero-split">
+                    <!-- النص والأزرار -->
+                    <div class="hero-content">
+                        <p class="hero-eyebrow">طريق الإسلام • Way Of Islam</p>
+                        <h1 class="hero-title" id="hero-title">مرحباً بك في طريق الإسلام</h1>
+                        <p class="hero-description">
+                            منصة إسلامية هادئة وموثوقة تعينك على أداء عبادتك اليومية، وتقريب كتاب الله وسنّة نبيّه،
+                            وتيسير طلب العلم النافع بأسلوب واضح وعصري.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#sections" class="btn btn-primary">
+                                <span>استكشف الموقع</span>
+                            </a>
+                            <a href="#quran" class="btn btn-secondary">
+                                <span>القرآن الكريم</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- الشعار مع زخرفة هندسية خفيفة -->
+
+                    <div class="daily-reminder">
+                        <div class="daily-reminder-header">
+                            <span class="daily-reminder-label">وقفة إيمانية</span>
+                            <span class="daily-reminder-icon">۞</span>
+                        </div>
+
+                        <div class="daily-reminder-content">
+                            <span class="daily-reminder-type">آية قرآنية</span>
+
+                            <p class="daily-reminder-text">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+
+                            <p class="daily-reminder-source">سورة الرعد • الآية 28</p>
+                        </div>
+
+                        <div class="daily-reminder-footer">
+                            <span class="daily-reminder-note">تذكير ينير يومك</span>
+
+                            <button class="daily-reminder-button" type="button">
+                                تذكير آخر
+                                <span aria-hidden="true">↻</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Sections -->
+            <section class="sections-area" id="sections">
+                <div class="container">
+                    <div class="sections-heading">
+                        <h2 class="sections-title" id="sections-title">أقسام الموقع</h2>
+                        <p class="sections-subtitle">كل ما تحتاجه في يومك من عبادة وتذكير ومعرفة في مكان واحد</p>
+                    </div>
+                    <div class="sections-grid">
+                        <!-- Quran: -->
+                        <a href="./html/pages/quran.html" class="section-card card-quran">
+                            <img src="/assets/icons/quran.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">القرآن الكريم</h3>
+                                <p class="card-description">
+                                    اقرأ كلام الله كاملاً بتصفح مريح وتنظيم واضح للسور والأجزاء، مع تجربة قراءة هادئة
+                                    تساعدك على التدبر والخشوع في كل وقت.
+                                </p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">تصفح القرآن الكريم</span>
+                            </div>
+                        </a>
+                        <!-- Prayer Times: -->
+                        <a href="./html/pages/prayer-times.html" class="section-card card-standard">
+                            <img src="/assets/icons/prayer-time.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">مواقيت الصلاة</h3>
+                                <p class="card-description">تابع أوقات الصلوات الخمس بدقة واستعد لكل صلاة في وقتها.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">عرض المواقيت</span>
+                            </div>
+                        </a>
+                        <!-- Adhkar: -->
+                        <a href="./html/pages/adhkar.html" class="section-card card-standard">
+                            <img src="/assets/icons/pray.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">الأذكار</h3>
+                                <p class="card-description">أذكار الصباح والمساء وما بعد الصلاة مرتبة لذكر يومي سهل.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">قراءة الأذكار</span>
+                            </div>
+                        </a>
+                        <!-- Hadith: -->
+                        <a href="./html/pages/hadith.html" class="section-card card-standard">
+                            <img src="/assets/icons/muhammad.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">الأحاديث النبوية</h3>
+                                <p class="card-description">مختارات من السنّة النبوية الصحيحة مصنفة في أبواب واضحة.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">تصفح الأحاديث</span>
+                            </div>
+                        </a>
+                        <!-- Qibla: -->
+                        <a href="./html/pages/seerah.html" class="section-card card-standard">
+                            <img src="/assets/icons/qibla-compass.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">القبلة</h3>
+                                <p class="card-description">حدد اتجاه الكعبة المشرفة بسرعة وسهولة من موقعك الحالي.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">تحديد الاتجاه</span>
+                            </div>
+                        </a>
+                        <!-- Articles: -->
+                        <a href="./html/pages/library.html" class="section-card card-articles">
+                            <img src="/assets/icons/mosque.png" alt="" class="section-image" />
+                            <div class="card-body">
+                                <h3 class="card-title">المقالات الإسلامية</h3>
+                                <p class="card-description">
+                                    محتوى معرفي وتربوي منتقى يثري وعيك الديني ويعالج قضايا المسلم المعاصر بأسلوب رصين
+                                    ومبسّط.
+                                </p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-action">استكشف المقالات</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>// Note: This footer Generator By Js</footer>
     </body>
+
     <!-- Linking js Files: -->
     <script src="js/components/header.js"></script>
+    <script src="js/components/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/footer.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module">
         import {PrayerController} from "/js/Features/prayer-times/prayer-controller.js";
-
         const prayerApp = new PrayerController({
             method: 19,
             school: 0,
-            audioSrc: "", // ضع رابط الصوت هنا لاحقًا
+            audioSrc: "assets/audio/456572.mp3", // ضع رابط الصوت هنا لاحقًا
         });
-
         prayerApp.init();
     </script>
 </html>

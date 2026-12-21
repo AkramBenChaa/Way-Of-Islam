@@ -1,0 +1,138 @@
+/* أجهزة لوحية كبيرة: 2 عمود بدلاً من 4 */
+@media (max-width: 1024px) {
+    .sections-area {
+        padding-block: 3.75rem 4.5rem;
+    }
+
+    .sections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 1.1rem;
+    }
+
+    .card-quran {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        padding: 2rem;
+    }
+
+    .card-quran .section-image {
+        width: 112px;
+        height: 112px;
+        padding: 26px;
+    }
+
+    .card-quran .card-title {
+        font-size: 1.9rem;
+    }
+
+    .card-articles {
+        padding: 1.65rem 1.85rem;
+        gap: 1.5rem;
+    }
+}
+
+/* أجهزة لوحية */
+@media (max-width: 768px) {
+    .sections-area {
+        padding-block: 3.25rem 4rem;
+    }
+
+    .sections-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .sections-title {
+        font-size: 1.65rem;
+    }
+
+    .sections-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .card-articles {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.1rem;
+        padding: 1.75rem;
+    }
+
+    .section-image {
+        width: 82px;
+        height: 82px;
+        padding: 19px;
+    }
+}
+
+/* هواتف: عمود واحد */
+@media (max-width: 600px) {
+    .sections-area {
+        padding-block: 2.75rem 3.5rem;
+    }
+
+    .sections-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .section-card {
+        padding: 1.5rem 1.25rem;
+        gap: 1rem;
+    }
+
+    .card-quran {
+        padding: 1.75rem 1.35rem;
+    }
+
+    .card-quran .section-image {
+        width: 98px;
+        height: 98px;
+        padding: 23px;
+    }
+
+    .card-quran .card-body {
+        margin-block: 0.75rem;
+    }
+
+    .card-quran .card-title {
+        font-size: 1.65rem;
+    }
+
+    .card-quran .card-description {
+        font-size: 0.98rem;
+    }
+
+    .card-standard {
+        min-height: auto;
+    }
+
+    .card-title {
+        font-size: 1.15rem;
+    }
+
+    .card-description {
+        font-size: 0.92rem;
+    }
+}
+
+/* شاشات صغيرة جداً */
+@media (max-width: 400px) {
+    .section-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .sections-title {
+        font-size: 1.45rem;
+    }
+
+    .card-quran .card-title {
+        font-size: 1.5rem;
+    }
+
+    .section-image {
+        width: 74px;
+        height: 74px;
+        padding: 17px;
+    }
+}

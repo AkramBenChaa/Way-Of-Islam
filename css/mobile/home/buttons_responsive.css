@@ -1,0 +1,18 @@
+/* أجهزة لوحية */
+@media (max-width: 768px) {
+    .btn {
+        min-height: 2.95rem;
+        padding: 0.7rem 1.45rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* هواتف */
+@media (max-width: 480px) {
+    .btn {
+        width: 100%;
+        min-height: 2.9rem;
+        padding: 0.7rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}

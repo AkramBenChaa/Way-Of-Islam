@@ -1,0 +1,21 @@
+/* أجهزة لوحية */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        padding-inline: 1.25rem;
+    }
+}
+
+/* هواتف */
+@media (max-width: 480px) {
+    html {
+        font-size: 14.5px;
+    }
+
+    .container {
+        padding-inline: 1rem;
+    }
+}

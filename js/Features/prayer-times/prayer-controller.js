@@ -1,3 +1,4 @@
+// Import Filse:
 import {renderError, createAppError, ERROR_TYPES} from "./error-handler.js";
 import {requestCurrentLocation, openManualCityFallback} from "./location.js";
 import {fetchPrayerTimes} from "./prayer-api.js";
