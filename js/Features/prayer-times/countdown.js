@@ -6,6 +6,10 @@ export function formatDurationHHMMSS(remainingMs) {
     return [hours, minutes, seconds].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
+// إذا تأخرنا أكثر من هذا (جهاز كان نائما مثلا) فلا نشغل الأذان
+// دقيقتان لأن المتصفح قد يبطئ المؤقتات في التبويبات الخلفية إلى مرة كل دقيقة
+const MAX_LATE_MS = 2 * 60 * 1000;
+
 export class PrayerCountdown {
     constructor({
         timeLeftEl,
@@ -24,6 +28,7 @@ export class PrayerCountdown {
         this.prayerLabel = "";
         this.intervalId = null;
         this.hasTriggeredZero = false;
+        this.currentAudio = null; // الأذان الذي يعمل الآن، حتى نستطيع إيقافه
         this.boundVisibilityHandler = () => this.tick();
 
         if (typeof document !== "undefined") {
@@ -33,6 +38,7 @@ export class PrayerCountdown {
 
     setAudioSrc(src) {
         this.audioSrc = src || "";
+        if (!this.audioSrc) this.stopAudio();
     }
 
     start(targetTimestamp, prayerLabel = "") {
@@ -45,6 +51,7 @@ export class PrayerCountdown {
         this.intervalId = setInterval(() => this.tick(), 1000);
     }
 
+    // يوقف العد فقط، ولا يوقف الأذان لأن start() يستدعيه عند الانتقال للصلاة التالية
     stop() {
         if (this.intervalId !== null) {
             clearInterval(this.intervalId);
@@ -52,18 +59,25 @@ export class PrayerCountdown {
         }
     }
 
+    stopAudio() {
+        this.currentAudio?.pause?.();
+        this.currentAudio = null;
+    }
+
     destroy() {
         this.stop();
+        this.stopAudio();
         if (typeof document !== "undefined") {
             document.removeEventListener("visibilitychange", this.boundVisibilityHandler);
         }
     }
 
     playConfiguredAudio() {
-        const src = this.audioSrc || this.timeLeftEl?.dataset?.audioSrc || "";
-        if (!src) return;
+        this.stopAudio();
+        if (!this.audioSrc) return; // "بدون أذان"
         try {
-            const audio = this.audioFactory(src);
+            const audio = this.audioFactory(this.audioSrc);
+            this.currentAudio = audio;
             const promise = audio?.play?.();
             if (promise && typeof promise.catch === "function") {
                 promise.catch(() => {});
@@ -76,10 +90,15 @@ export class PrayerCountdown {
     showAlert(label) {
         const title = label ? `حان وقت ${label}` : "انتهى العد التنازلي";
         if (this.swalFn && typeof this.swalFn.fire === "function") {
-            this.swalFn.fire({
+            const audio = this.currentAudio;
+            const result = this.swalFn.fire({
                 icon: "info",
                 title,
-                confirmButtonText: "حسنًا",
+                confirmButtonText: audio ? "إيقاف الأذان" : "حسنًا",
+            });
+            // إغلاق النافذة يوقف أذان هذه الصلاة
+            result?.then?.(() => {
+                if (this.currentAudio === audio) this.stopAudio();
             });
         } else if (typeof globalThis.alert === "function") {
             globalThis.alert(title);
@@ -96,8 +115,12 @@ export class PrayerCountdown {
         if (remainingMs === 0 && !this.hasTriggeredZero) {
             this.hasTriggeredZero = true;
             this.stop();
-            this.playConfiguredAudio();
-            this.showAlert(this.prayerLabel);
+            if (nowMs - this.targetTimestamp <= MAX_LATE_MS) {
+                // يوقف تجربة الأذان إن كانت تعمل
+                globalThis.document?.dispatchEvent(new CustomEvent("woi:prayer-time"));
+                this.playConfiguredAudio();
+                this.showAlert(this.prayerLabel);
+            }
             if (typeof this.onComplete === "function") {
                 this.onComplete();
             }

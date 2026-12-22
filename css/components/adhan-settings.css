@@ -1,0 +1,106 @@
+/* قائمة إعدادات الأذان: تستعمل ألوان root.css فتتبع المظهر الفاتح والداكن */
+.settings-wrapper {
+    position: relative; /* القائمة تتموضع نسبة إلى زر الإعدادات */
+}
+
+.settings-menu {
+    --adhan-bg: var(--surface, #ffffff);
+    --adhan-text: var(--text, #12303a);
+    --adhan-muted: var(--text-secondary, #5b737b);
+    --adhan-border: var(--border, #d6e3e4);
+    --adhan-primary: var(--primary, #0f766e);
+    --adhan-on-primary: var(--surface, #ffffff);
+    --adhan-accent: #b8892e;
+
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-end: 0;
+    z-index: 200;
+
+    box-sizing: border-box;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 1rem;
+    direction: rtl;
+    text-align: start;
+    background: var(--adhan-bg);
+    color: var(--adhan-text);
+    border: 1px solid var(--adhan-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.18);
+}
+
+/* display لا يجب أن يلغي خاصية hidden */
+.settings-menu:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+.settings-menu .settings-title {
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--adhan-accent);
+    font-weight: 700;
+}
+
+.settings-menu label {
+    color: var(--adhan-muted);
+    font-size: 0.9rem;
+}
+
+.settings-menu select,
+.settings-menu button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px; /* مساحة لمس مريحة على الهاتف */
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.settings-menu select {
+    background: var(--adhan-bg);
+    color: var(--adhan-text);
+    border: 1px solid var(--adhan-border);
+}
+
+.settings-menu #preview-adhan {
+    background: transparent;
+    color: var(--adhan-primary);
+    border: 1px solid var(--adhan-primary);
+}
+
+.settings-menu #preview-adhan[aria-pressed="true"] {
+    border-color: var(--adhan-accent);
+    color: var(--adhan-accent);
+}
+
+.settings-menu #save-adhan {
+    background: var(--adhan-primary);
+    color: var(--adhan-on-primary);
+    border: 1px solid var(--adhan-primary);
+    font-weight: 700;
+}
+
+.settings-menu button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.settings-menu :is(select, button):focus-visible {
+    outline: 3px solid var(--adhan-accent);
+    outline-offset: 2px;
+}
+
+.settings-menu .adhan-status {
+    margin: 0;
+    min-height: 1.4em;
+    color: var(--adhan-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}

@@ -28,6 +28,8 @@
         <!-- components: -->
         <link rel="stylesheet" href="css/components/footer.css" />
         <link rel="stylesheet" href="css/components/header.css" />
+        <link rel="stylesheet" href="/css/components/adhan-settings.css" />
+        <link rel="stylesheet" href="/css/components/pullToRefresh.css" />
 
         <!-- components Responsive: -->
         <link rel="stylesheet" href="css/mobile/components/footer.responsice.css" />
@@ -177,22 +179,29 @@
         </main>
 
         <footer>// Note: This footer Generator By Js</footer>
-    </body>
 
-    <!-- Linking js Files: -->
-    <script src="js/components/header.js"></script>
-    <script src="js/components/theme.js"></script>
-    <script type="module" src="js/main.js"></script>
-    <script src="js/components/footer.js"></script>
-    <script src="js/components/footer.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script type="module">
-        import {PrayerController} from "/js/Features/prayer-times/prayer-controller.js";
-        const prayerApp = new PrayerController({
-            method: 19,
-            school: 0,
-            audioSrc: "assets/audio/456572.mp3", // ضع رابط الصوت هنا لاحقًا
-        });
-        prayerApp.init();
-    </script>
+        <!-- Linking js Files: -->
+        <script src="js/components/header.js"></script>
+        <script type="module" src="js/pages/home/daily-reminder.js"></script>
+        <script src="js/pages/home/scroll-controller.js"></script>
+        <script src="js/components/theme.js"></script>
+        <script src="js/components/pullToRefresh.js"></script>
+        <script src="js/components/footer.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script type="module">
+            import {PrayerController} from "/js/Features/prayer-times/prayer-controller.js";
+
+            const prayerApp = new PrayerController({method: 19, school: 0});
+            prayerApp.init();
+
+            // استيراد منفصل: إذا فشل ملف الأذان تبقى المواقيت تعمل
+            import("/js/Features/adhan/adhan-selector.js")
+            .then(({initAdhanSelector}) => {
+                initAdhanSelector({onApply: (src) => prayerApp.setAdhanSource(src)});
+            })
+            .catch((error) => console.error("Adhan settings failed:", error));
+            window.prayerApp = prayerApp;
+        </script>
+    </body>
 </html>

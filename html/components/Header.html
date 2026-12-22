@@ -15,12 +15,12 @@
     <!--Nav: -->
     <nav aria-label="التنقل الرئيسي">
         <a class="nav-link active" href="#" aria-current="page">الرئيسية</a>
-        <a class="nav-link" href="#">القرآن</a>
-        <a class="nav-link" href="#">الحديث</a>
-        <a class="nav-link" href="#">الأذكار</a>
-        <a class="nav-link" href="#">السيرة</a>
-        <a class="nav-link" href="#">مواقيت الصلاة</a>
-        <a class="nav-link" href="#">المكتبة</a>
+        <a class="nav-link" href="/html/pages/quran.html">القرآن</a>
+        <a class="nav-link" href="/html/pages/hadith.html">الحديث</a>
+        <a class="nav-link" href="/html/pages/adhkar.html">الأذكار</a>
+        <a class="nav-link" href="/html/pages/seerah.html">السيرة</a>
+        <a class="nav-link" href="/html/pages/prayer-times.html">مواقيت الصلاة</a>
+        <a class="nav-link" href="/html/pages/library.html">المكتبة</a>
     </nav>
 
     <!--Prayer Timer: -->
@@ -29,13 +29,35 @@
         <span id="time-left">00:00:00</span>
     </div>
 
-    <!--Settings And Dark Mode:-->
+    <!-- Settings And Dark Mode -->
     <div id="settings">
         <button type="button" id="theme-toggle" aria-label="تغيير المظهر">
-            <img src="../../assets/icons/night-mode.png" alt="" srcset="" />
+            <img src="../../assets/icons/night-mode.png" alt="" />
         </button>
-        <button type="button" id="settings-button" aria-label="الإعدادات">
-            <img src="../../assets/icons/settings.png" alt="" srcset="" />
-        </button>
+
+        <div class="settings-wrapper">
+            <button
+                type="button"
+                id="settings-button"
+                aria-label="الإعدادات"
+                aria-expanded="false"
+                aria-controls="settings-menu"
+            >
+                <img src="../../assets/icons/settings.png" alt="" />
+            </button>
+            <div class="settings-menu" id="settings-menu" hidden>
+                <p class="settings-title">إعدادات الأذان</p>
+                <label for="adhan-select">نوع الأذان</label>
+                <select id="adhan-select">
+                    <option value="makkah">أذان المسجد الحرام</option>
+                    <option value="madinah">أذان المسجد النبوي</option>
+                    <option value="aqsa">أذان المسجد الأقصى</option>
+                    <option value="none">بدون أذان</option>
+                </select>
+                <button type="button" id="preview-adhan"><span aria-hidden="true">▶</span> تجربة الأذان</button>
+                <button type="button" id="save-adhan">حفظ وتطبيق</button>
+                <p class="adhan-status" id="adhan-status" role="status"></p>
+            </div>
+        </div>
     </div>
 </header>

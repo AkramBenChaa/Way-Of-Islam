@@ -1,7 +1,7 @@
 // نظام التذكير العشوائي - Way Of Islam | طريق الإسلام
 
 // المسار محسوب من موقع هذا الملف، فلا يتأثر بمكان صفحة HTML
-const DATA_URL = new URL("../data/content.json", import.meta.url);
+const DATA_URL = new URL("../../../data/content.json", import.meta.url);
 
 // أنواع المحتوى المقبولة والاسم العربي لكل منها
 const TYPE_LABELS = {

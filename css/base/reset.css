@@ -16,7 +16,7 @@ body {
     font-family: var(--font);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    /* overflow-x: hidden; */
 }
 
 h1,
@@ -41,4 +41,195 @@ a {
     max-width: 1180px;
     margin-inline: auto;
     padding-inline: 1.5rem;
+}
+
+/****************/
+
+/* Settings Dropdown */
+
+.settings-wrapper {
+    position: relative;
+}
+
+/* القائمة الرئيسية */
+.settings-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    inset-inline-end: 0;
+
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 32px rgba(23, 34, 42, 0.08), 0 2px 6px rgba(23, 34, 42, 0.04);
+
+    z-index: 1000;
+
+    direction: rtl;
+    transform-origin: top right;
+
+    animation: settings-appear 0.22s ease forwards;
+}
+
+/* إخفاء القائمة */
+.settings-menu[hidden] {
+    display: none !important;
+}
+
+/* السهم الصغير أعلى القائمة */
+.settings-menu::before {
+    content: "";
+
+    position: absolute;
+    top: -6px;
+    inset-inline-end: 15px;
+
+    width: 11px;
+    height: 11px;
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+
+    transform: rotate(-45deg);
+}
+
+/* عنوان القائمة */
+.settings-title {
+    margin: 0 0 18px;
+
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* تسمية الخيار */
+.settings-menu label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* قائمة اختيار الأذان */
+.settings-menu select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-color: var(--surface-2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2355646c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* تأثير التحويم */
+.settings-menu select:hover {
+    border-color: var(--primary);
+}
+
+/* عند التركيز */
+.settings-menu select:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-subtle);
+}
+
+/* خيارات القائمة */
+.settings-menu select option {
+    padding: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* حركة ظهور القائمة */
+@keyframes settings-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-7px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .settings-menu {
+        width: 240px;
+        padding: 17px;
+        border-radius: 14px;
+    }
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .settings-menu {
+        animation: none;
+    }
+
+    .settings-menu select {
+        transition: none;
+    }
+}
+#preview-adhan {
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+    color: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#preview-adhan:hover {
+    background: var(--primary);
+    filter: brightness(1.1);
+}
+
+#preview-adhan:active {
+    transform: scale(0.98);
+}
+
+#preview-adhan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

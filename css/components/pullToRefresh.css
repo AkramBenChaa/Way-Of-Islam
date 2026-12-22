@@ -1,0 +1,75 @@
+/* خاصية السحب للتحديث — الألوان كلها من root.css */
+
+/* تعطيل السحب الأصلي في المتصفح عند تفعيل الخاصية فقط */
+html.ptr-enabled {
+    overscroll-behavior-y: contain;
+}
+
+/* الدائرة الحاملة للمؤشر (مخفية فوق الشاشة) */
+.ptr {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) - 48px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    opacity: 0;
+    pointer-events: none; /* لا يحجب النقر على الأزرار */
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* أثناء السحب يتبع الإصبع مباشرة */
+.ptr--dragging {
+    transition: none;
+}
+
+.ptr__spinner {
+    width: 22px;
+    height: 22px;
+}
+
+.ptr__arc {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transform-origin: center;
+}
+
+/* بلوغ مسافة التفعيل */
+.ptr--ready .ptr__arc {
+    stroke: var(--accent);
+}
+
+/* أثناء التحميل */
+.ptr--refreshing .ptr__spinner {
+    animation: ptr-spin 0.8s linear infinite;
+}
+
+@keyframes ptr-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ptr {
+        transition: none;
+    }
+
+    .ptr--refreshing .ptr__spinner {
+        animation-duration: 2s;
+    }
+}

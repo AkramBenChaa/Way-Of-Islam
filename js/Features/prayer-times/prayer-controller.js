@@ -177,4 +177,11 @@ export class PrayerController {
         }
         this.initialized = false;
     }
+    setAdhanSource(src) {
+        this.audioSrc = src || "";
+
+        if (this.countdown) {
+            this.countdown.setAudioSrc(this.audioSrc);
+        }
+    }
 }

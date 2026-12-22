@@ -1,10 +1,10 @@
-/* Header bar: س*/
+/* 1. Header bar */
 header {
-    /* Local variables:  */
+    /* Local variables */
     --header-height: 72px;
     --header-max-width: 1200px;
     --header-gutter: 32px;
-    --icon-filter: none; /* Overridden in dark mode, see section 6. */
+    --icon-filter: none; /* Overridden in dark mode */
 
     position: sticky;
     top: 0;
@@ -15,7 +15,6 @@ header {
     gap: 30px;
 
     min-height: var(--header-height);
-
     padding-block: 0;
     padding-inline: max(var(--header-gutter), calc((100% - var(--header-max-width)) / 2));
 
@@ -34,7 +33,7 @@ header *::after {
     box-sizing: border-box;
 }
 
-/* 2. Brand (logo + name): */
+/* 2. Brand (logo + name) */
 #brand {
     display: flex;
     align-items: center;
@@ -85,19 +84,19 @@ header *::after {
     line-height: 1.2;
     letter-spacing: 0.02em;
     color: var(--text-secondary);
-    unicode-bidi: isolate; /* Keeps the Latin text from reordering in RTL. */
+    unicode-bidi: isolate; /* Keeps Latin text from reordering in RTL */
 }
 
-/* 3. Main navigation:  */
+/* 3. Main navigation */
 nav[aria-label] {
     display: flex;
     align-items: center;
     gap: 4px;
-    margin-inline-start: 16px; /* Space after the brand (logical = RTL safe). */
+    margin-inline-start: 16px; /* Space after the brand (RTL safe) */
 }
 
 .nav-link {
-    position: relative; /* Anchor for the hover underline (::after). */
+    position: relative; /* Anchor for hover underline (::after) */
     display: inline-flex;
     align-items: center;
     min-height: 40px;
@@ -110,7 +109,7 @@ nav[aria-label] {
     white-space: nowrap;
     text-decoration: none;
 
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
 }
 
 .nav-link::after {
@@ -124,10 +123,9 @@ nav[aria-label] {
     background: currentColor;
     transform: translateX(-50%);
     pointer-events: none;
-    transition: width 0.1s ease-in;
+    transition: width 0.2s ease;
 }
 
-/* Hover Only In PC: */
 @media (hover: hover) {
     .nav-link:hover {
         background: var(--header-hover-bg, color-mix(in srgb, var(--primary) 8%, transparent));
@@ -150,18 +148,17 @@ nav[aria-label] {
     font-weight: 600;
 }
 
-/* The current page already has a strong state: no hover underline on it. */
 .nav-link.active::after,
 .nav-link[aria-current="page"]::after {
     display: none;
 }
 
-/* Settings buttons: */
+/* 4. Settings & theme buttons */
 #settings {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-inline-start: auto; /* Pushes the buttons to the far (left) edge. */
+    margin-inline-start: auto; /* Pushes buttons to the far edge */
 }
 
 #theme-toggle,
@@ -181,43 +178,7 @@ nav[aria-label] {
     color: var(--text);
     cursor: pointer;
 
-    transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-
-@media (hover: hover) {
-    #theme-toggle:hover,
-    #settings-button:hover {
-        background: var(--header-button-hover, var(--surface-2));
-    }
-}
-
-#theme-toggle img,
-#settings-button img {
-    transition: transform 1.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    will-change: transform;
-    filter: var(--header-icon-filter, none);
-}
-
-@media (hover: hover) {
-    /* #theme-toggle:hover,
-    #settings-button:hover {
-        background-color: var(--surface-2);
-        transform: scale(1.06);
-    } */
-
-    #settings-button:hover img {
-        transform: rotate(100deg);
-    }
-}
-
-#theme-toggle:active,
-#settings-button:active {
-    transform: scale(0.95);
-}
-#theme-toggle:active,
-#settings-button:active {
-    transform: translateY(1px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #theme-toggle img,
@@ -226,9 +187,29 @@ nav[aria-label] {
     width: 20px;
     height: 20px;
     filter: var(--icon-filter);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Keyboard focus: */
+@media (hover: hover) {
+    #theme-toggle:hover,
+    #settings-button:hover {
+        background: var(--header-button-hover, var(--surface-2));
+        border-color: var(--primary);
+        transform: translateY(-1px);
+    }
+
+    #settings-button:hover img {
+        transform: rotate(80deg);
+        transition: transform 0.8s ease;
+    }
+}
+
+#theme-toggle:active,
+#settings-button:active {
+    transform: translateY(1px) scale(0.95);
+}
+
+/* 5. Keyboard focus */
 #brand:focus-visible,
 .nav-link:focus-visible,
 #theme-toggle:focus-visible,
@@ -237,21 +218,12 @@ nav[aria-label] {
     outline-offset: 2px;
 }
 
-/* Dark mode: */
+/* 6. Dark mode */
 [data-theme="dark"] header {
     --icon-filter: invert(1);
 }
 
-/* Reduced motion: */
-@media (prefers-reduced-motion: reduce) {
-    /* .nav-link,
-    .nav-link::after,
-    #theme-toggle,
-    #settings-button {
-        transition: none;
-    } */
-}
-/* Prayer Time: */
+/* 7. Prayer Time */
 #prayer-time {
     --pt-bg: var(--ok-soft);
     --pt-border: var(--ok);
@@ -272,12 +244,10 @@ nav[aria-label] {
     border: 1px solid var(--pt-border);
     border-radius: 999px;
 
-    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
     line-height: 1.4;
     white-space: nowrap;
 }
 
-/* Small solid dot at the start: a quiet "live" marker (static, no animation). */
 #prayer-time::before {
     content: "";
     flex: none;
@@ -287,7 +257,6 @@ nav[aria-label] {
     background: var(--pt-dot);
 }
 
-/* Prayer name: */
 #next-prayer {
     margin: 0;
     font-size: 15px;
@@ -298,7 +267,6 @@ nav[aria-label] {
 #time-left {
     min-width: 8ch;
     padding-inline-start: 10px;
-
     border-inline-start: 1px solid color-mix(in srgb, var(--pt-text) 30%, transparent);
 
     font-size: 15px;
