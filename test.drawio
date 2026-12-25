@@ -1,0 +1,109 @@
+<mxfile host="65bd71144e">
+    <diagram id="jmRWPg0BHSANi9kUsOq7" name="Page-1">
+        <mxGraphModel dx="867" dy="604" grid="1" gridSize="19" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-14" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-4" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-10">
+                    <mxGeometry relative="1" x="0.0078" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-15" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-4" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="BtHoEAuIqMLzoJbt5dUj-9">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-4" parent="1" style="whiteSpace=wrap;html=1;" value="طلب ملفات المشركة" vertex="1">
+                    <mxGeometry height="60" width="120" x="121" y="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-6" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-2" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-7" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-2" parent="1" style="whiteSpace=wrap;html=1;" value="تشغيل الصفحة" vertex="1">
+                    <mxGeometry height="60" width="120" x="456" y="19" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-23" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-5" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="BtHoEAuIqMLzoJbt5dUj-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-35" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-5" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="BtHoEAuIqMLzoJbt5dUj-20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-5" parent="1" style="whiteSpace=wrap;html=1;" value="انشاء ملفات الصفحة&amp;nbsp;" vertex="1">
+                    <mxGeometry height="60" width="120" x="456" y="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-17" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-9" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="BtHoEAuIqMLzoJbt5dUj-16" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="117" y="380"/>
+                            <mxPoint x="181" y="380"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-9" parent="1" style="whiteSpace=wrap;html=1;" value="header" vertex="1">
+                    <mxGeometry height="60" width="120" x="57" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-18" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-10" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-16">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="250" y="380"/>
+                            <mxPoint x="181" y="380"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-10" parent="1" style="whiteSpace=wrap;html=1;" value="footer" vertex="1">
+                    <mxGeometry height="60" width="120" x="190" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-16" parent="1" style="whiteSpace=wrap;html=1;" value="عرض الصفحة" vertex="1">
+                    <mxGeometry height="60" width="120" x="121" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-20" parent="1" style="whiteSpace=wrap;html=1;" value="انشاء مربع البحت&amp;nbsp;" vertex="1">
+                    <mxGeometry height="60" width="120" x="380" y="228" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-26" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-21" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-25">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-21" parent="1" style="whiteSpace=wrap;html=1;" value="انشاء زر اختيار السورة" vertex="1">
+                    <mxGeometry height="60" width="120" x="532" y="228" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-33" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-25" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-30">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-49" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-25" style="edgeStyle=elbowEdgeStyle;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-41">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="684" y="513"/>
+                        </Array>
+                        <mxPoint x="684" y="646" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-25" parent="1" style="whiteSpace=wrap;html=1;" value="طلب الباياتات السور&amp;nbsp;&lt;div&gt;من ملف json&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="60" width="120" x="532" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-36" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-30" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-38" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-30" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="BtHoEAuIqMLzoJbt5dUj-37" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-30" parent="1" style="whiteSpace=wrap;html=1;" value="انشاء الازار عبر جافا سكربت" vertex="1">
+                    <mxGeometry height="60" width="120" x="532" y="412" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-42" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-37" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-41">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-37" parent="1" style="whiteSpace=wrap;html=1;" value="الضغط على زر&amp;nbsp;" vertex="1">
+                    <mxGeometry height="60" width="120" x="532" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-41" parent="1" style="whiteSpace=wrap;html=1;" value="تحميل صفحة القران" vertex="1">
+                    <mxGeometry height="60" width="120" x="532" y="614" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-47" edge="1" parent="1" source="BtHoEAuIqMLzoJbt5dUj-44" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="BtHoEAuIqMLzoJbt5dUj-25">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="BtHoEAuIqMLzoJbt5dUj-44" parent="1" style="whiteSpace=wrap;html=1;" value="البحت&amp;nbsp;" vertex="1">
+                    <mxGeometry height="60" width="120" x="380" y="320" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

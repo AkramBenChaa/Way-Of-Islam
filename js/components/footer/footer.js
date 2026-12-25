@@ -1,6 +1,5 @@
-// This File For Header Component s
-
-fetch("html/components/footer.html")
+// Load Footer Component
+fetch("../../../html/components/footer.html")
 .then((response) => {
     if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);
@@ -12,5 +11,5 @@ fetch("html/components/footer.html")
     document.querySelector("footer").innerHTML = data;
 })
 .catch((error) => {
-    console.error("Failed to load header:", error);
+    console.error("Failed to load footer:", error);
 });

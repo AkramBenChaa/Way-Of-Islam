@@ -28,7 +28,7 @@ function initTheme() {
 }
 
 // Load Header Component
-fetch("html/components/Header.html")
+fetch("../components/Header.html")
 .then((response) => {
     if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);

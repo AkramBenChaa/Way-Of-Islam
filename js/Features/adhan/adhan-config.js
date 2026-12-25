@@ -1,8 +1,8 @@
 // المصدر الوحيد لقائمة الأذان: أي أذان جديد يضاف هنا وفي <select> فقط
 export const ADHAN_SOURCES = Object.freeze({
-    makkah: "/assets/audio/349248.mp3",
-    madinah: "/assets/audio/456572.mp3",
-    aqsa: "/assets/audio/54944191e2e2.mp3",
+    makkah: "../../../assets/audio/458028.mp3",
+    madinah: "../../../assets/audio/54944191e2e2.mp3",
+    aqsa: "../../../assets/audio/349248.mp3",
     none: "",
 });
 

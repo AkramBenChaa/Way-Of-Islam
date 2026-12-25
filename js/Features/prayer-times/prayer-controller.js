@@ -1,6 +1,6 @@
 // Import Filse:
 import {renderError, createAppError, ERROR_TYPES} from "./error-handler.js";
-import {requestCurrentLocation, openManualCityFallback} from "./location.js";
+import {requestCurrentLocation} from "./location.js";
 import {fetchPrayerTimes} from "./prayer-api.js";
 import {getNextPrayer} from "./prayer-scheduler.js";
 import {PrayerCountdown} from "./countdown.js";
@@ -81,24 +81,6 @@ export class PrayerController {
                 nextPrayer: this.nextPrayerEl,
                 timeLeft: this.timeLeftEl,
             });
-
-            if (
-                err?.type === ERROR_TYPES.LOCATION_DENIED ||
-                err?.type === ERROR_TYPES.LOCATION_UNAVAILABLE ||
-                err?.type === ERROR_TYPES.LOCATION_TIMEOUT
-            ) {
-                (this.deps.openFallback || openManualCityFallback)(async (manualLoc) => {
-                    try {
-                        await this.loadForLocation(manualLoc);
-                    } catch (fallbackErr) {
-                        renderError(fallbackErr, {
-                            container: this.container,
-                            nextPrayer: this.nextPrayerEl,
-                            timeLeft: this.timeLeftEl,
-                        });
-                    }
-                });
-            }
         } finally {
             this.isRequesting = false;
         }

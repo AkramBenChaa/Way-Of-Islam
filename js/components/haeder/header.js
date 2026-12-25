@@ -1,5 +1,5 @@
 // Load Header Component
-fetch("html/components/Header.html")
+fetch("../../../html/components/Header.html")
 .then((response) => {
     if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);
@@ -45,14 +45,15 @@ document.addEventListener("click", async (event) => {
     if (previewButton) {
         const adhanSelect = document.getElementById("adhan-select");
 
+        if (!adhanSelect) return;
+
         const adhanSources = {
-            makkah: "/assets/audio/adhan-makkah.mp3",
-            madinah: "/assets/audio/adhan-madinah.mp3",
-            aqsa: "/assets/audio/adhan-aqsa.mp3",
+            makkah: "../../../assets/audio/349248.mp3",
+            madinah: "../../../assets/audio/54944191e2e2.mp3",
+            aqsa: "../../../assets/audio/456572.mp3",
         };
 
-        const selectedAdhan = adhanSelect.value;
-        const audioSrc = adhanSources[selectedAdhan];
+        const audioSrc = adhanSources[adhanSelect.value];
 
         if (!audioSrc) return;
 

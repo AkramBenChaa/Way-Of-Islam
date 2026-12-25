@@ -8,9 +8,9 @@ export const ERROR_TYPES = Object.freeze({
 });
 
 const ARABIC_MESSAGES = Object.freeze({
-    [ERROR_TYPES.LOCATION_DENIED]: "تم رفض إذن الموقع. فعّل الموقع أو اختر مدينتك يدويًا.",
-    [ERROR_TYPES.LOCATION_UNAVAILABLE]: "تعذّر تحديد الموقع الجغرافي حاليًا. جرّب اختيار المدينة يدويًا.",
-    [ERROR_TYPES.LOCATION_TIMEOUT]: "انتهت مهلة تحديد الموقع. أعد المحاولة أو اختر مدينتك يدويًا.",
+    [ERROR_TYPES.LOCATION_DENIED]: "تم رفض إذن الموقع. فعّل إذن الموقع في المتصفح ثم أعد المحاولة.",
+    [ERROR_TYPES.LOCATION_UNAVAILABLE]: "تعذّر تحديد الموقع الجغرافي حاليًا. أعد المحاولة لاحقًا.",
+    [ERROR_TYPES.LOCATION_TIMEOUT]: "انتهت مهلة تحديد الموقع. أعد المحاولة.",
     [ERROR_TYPES.API_FAILURE]: "تعذّر جلب مواقيت الصلاة من المزوّدات حاليًا.",
     [ERROR_TYPES.INVALID_DATA]: "وردت بيانات مواقيت غير صالحة ولم يتم اعتمادها.",
     [ERROR_TYPES.GENERAL]: "حدث خطأ غير متوقع أثناء تحديث مواقيت الصلاة.",

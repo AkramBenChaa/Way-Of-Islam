@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <meta
+            name="description"
+            content="طريق الإسلام - منصة إسلامية للقرآن الكريم والحديث والأذكار والسيرة النبوية."
+        />
+
+        <title>طريق الإسلام | Way Of Islam</title>
+
+        <!-- Base CSS -->
+        <link rel="stylesheet" href="../../css/base/root.css" />
+        <link rel="stylesheet" href="../../css/base/reset.css" />
+        <link rel="stylesheet" href="../../css/base/font.css" />
+
+        <!-- Components CSS -->
+        <link rel="stylesheet" href="../../css/components/footer/footer.css" />
+        <link rel="stylesheet" href="../../css/components/header/adhan-settings.css" />
+        <link rel="stylesheet" href="../../css/components/header/pullToRefresh.css" />
+        <link rel="stylesheet" href="../../css/components/header/header.css" />
+
+        <!-- Responsive CSS -->
+        <link rel="stylesheet" href="../../css/mobile/components/footer.responsice.css" />
+        <link rel="stylesheet" href="../../css/mobile/components/header_responsive.css" />
+    </head>
+
+    <body>
+        <header></header>
+
+        <main style="width: 100%; height: 895px">-</main>
+
+        <footer></footer>
+
+        <!-- Components JS -->
+        <script src="../../js/components/footer/footer.js"></script>
+        <script src="../../js/components/haeder/header.js"></script>
+        <script src="../../js/components/haeder/theme.js"></script>
+        <script src="../../js/components/haeder/pullToRefresh.js"></script>
+
+        <!-- Features JS -->
+        <script type="module" src="../../js/Features/adhan/adhan-config.js"></script>
+        <script type="module" src="../../js/Features/adhan/adhan-preview.js"></script>
+        <script type="module" src="../../js/Features/prayer-times/prayer-controller.js"></script>
+        <script type="module" src="../../js/pages/home/daily-reminder.js"></script>
+        <!-- Page JS -->
+        <script src="../../js/pages/home/scroll-controller.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script type="module">
+            import {PrayerController} from "../../js/Features/prayer-times/prayer-controller.js";
+
+            const prayerApp = new PrayerController({method: 19, school: 0});
+            prayerApp.init();
+
+            // استيراد منفصل: إذا فشل ملف الأذان تبقى المواقيت تعمل
+            import("../../js/Features/adhan/adhan-selector.js")
+            .then(({initAdhanSelector}) => {
+                initAdhanSelector({onApply: (src) => prayerApp.setAdhanSource(src)});
+            })
+            .catch((error) => console.error("Adhan settings failed:", error));
+            window.prayerApp = prayerApp;
+        </script>
+    </body>
+</html>
